@@ -614,7 +614,17 @@ document.addEventListener('DOMContentLoaded', () => {
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
     let particles = [];
-    const particleCount = Math.min(Math.floor((width * height) / 14000), 90);
+    const particleCount = Math.min(Math.floor((width * height) / 22000), 55);
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let isTabVisible = !document.hidden;
+    let lastFrameTime = 0;
+    const frameInterval = 1000 / 30; // limita a 30fps: metade do custo, sem perda visual perceptível
+
+    document.addEventListener('visibilitychange', () => {
+      isTabVisible = !document.hidden;
+      if (isTabVisible && !prefersReducedMotion) requestAnimationFrame(animateParticles);
+    });
 
     const mouse = { x: null, y: null, radius: 170 };
 
@@ -677,11 +687,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        // Nota: shadowBlur removido de propósito — é uma das operações mais caras
+        // do Canvas2D (recalcula um blur gaussiano por partícula, por frame).
         ctx.fillStyle = isDark ? 'rgba(155, 130, 245, 0.85)' : 'rgba(124, 92, 240, 0.75)';
-        ctx.shadowBlur = isDark ? 8 : 4;
-        ctx.shadowColor = isDark ? 'rgba(155, 130, 245, 0.6)' : 'rgba(124, 92, 240, 0.4)';
         ctx.fill();
-        ctx.shadowBlur = 0;
       }
     }
 
@@ -689,7 +698,13 @@ document.addEventListener('DOMContentLoaded', () => {
       particles.push(new Particle());
     }
 
-    function animateParticles() {
+    function animateParticles(now = 0) {
+      if (!isTabVisible || prefersReducedMotion) return; // pausa total: aba oculta ou usuário pediu menos movimento
+      requestAnimationFrame(animateParticles);
+
+      if (now - lastFrameTime < frameInterval) return; // limita a ~30fps
+      lastFrameTime = now;
+
       ctx.clearRect(0, 0, width, height);
       const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
 
@@ -702,8 +717,8 @@ document.addEventListener('DOMContentLoaded', () => {
           const dy = particles[i].y - particles[j].y;
           const dist = Math.sqrt(dx * dx + dy * dy);
 
-          if (dist < 145) {
-            const alpha = (1 - dist / 145) * (isDark ? 0.45 : 0.35);
+          if (dist < 130) {
+            const alpha = (1 - dist / 130) * (isDark ? 0.45 : 0.35);
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
@@ -713,11 +728,9 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }
       }
-
-      requestAnimationFrame(animateParticles);
     }
 
-    animateParticles();
+    if (!prefersReducedMotion) requestAnimationFrame(animateParticles);
   }
 
 
@@ -803,7 +816,12 @@ document.addEventListener('DOMContentLoaded', () => {
     let waveStep = 0;
     const fPoints = 35;
 
-    function animateFooterCanvas() {
+    const footerPrefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let isFooterVisible = false;   // só roda quando o rodapé está realmente na tela
+    let isFooterTabVisible = !document.hidden;
+    let footerRafId = null;
+
+    function drawFooterFrame() {
       fctx.clearRect(0, 0, fWidth, fHeight);
       waveStep += 0.02;
 
@@ -829,11 +847,41 @@ document.addEventListener('DOMContentLoaded', () => {
       fctx.strokeStyle = 'rgba(124, 92, 240, 0.16)';
       fctx.lineWidth = 1.5;
       fctx.stroke();
-
-      requestAnimationFrame(animateFooterCanvas);
     }
 
-    animateFooterCanvas();
+    function animateFooterCanvas() {
+      if (!isFooterVisible || !isFooterTabVisible || footerPrefersReducedMotion) {
+        footerRafId = null;
+        return;
+      }
+      drawFooterFrame();
+      footerRafId = requestAnimationFrame(animateFooterCanvas);
+    }
+
+    function startFooterCanvas() {
+      if (footerRafId === null && isFooterVisible && isFooterTabVisible && !footerPrefersReducedMotion) {
+        footerRafId = requestAnimationFrame(animateFooterCanvas);
+      }
+    }
+
+    if (!footerPrefersReducedMotion && 'IntersectionObserver' in window) {
+      const footerObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          isFooterVisible = entry.isIntersecting;
+          if (isFooterVisible) startFooterCanvas();
+        });
+      }, { threshold: 0.01 });
+      footerObserver.observe(footerCanvas.parentElement || footerCanvas);
+
+      document.addEventListener('visibilitychange', () => {
+        isFooterTabVisible = !document.hidden;
+        if (isFooterTabVisible) startFooterCanvas();
+      });
+    } else if (!footerPrefersReducedMotion) {
+      // fallback sem IntersectionObserver
+      isFooterVisible = true;
+      startFooterCanvas();
+    }
   }
 
 
@@ -885,12 +933,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     function animateCursor() {
+      if (document.hidden) return; // pausa quando a aba está em segundo plano
       outlineX += (mouseX - outlineX) * 0.15;
       outlineY += (mouseY - outlineY) * 0.15;
       cursorOutline.style.transform = `translate(${outlineX}px, ${outlineY}px) translate(-50%, -50%)`;
       requestAnimationFrame(animateCursor);
     }
     animateCursor();
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) animateCursor();
+    });
 
     const hoverElements = 'a, button, input, textarea, .tech-card, .project-card, .skill-card, .edu-degree-card, .course-card, .fab-main-btn, .fab-item';
     document.querySelectorAll(hoverElements).forEach(el => {

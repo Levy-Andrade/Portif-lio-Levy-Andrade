@@ -20,26 +20,25 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Levy Andrade | Software Engineer & Full Stack Developer">
   <meta property="og:description" content="Portfólio profissional focado em Engenharia de Software, Arquitetura Web, UI/UX e soluções digitais modernas.">
-  <meta property="og:image" content="assets/img/cover.jpg">
+  <meta property="og:image" content="assets/foto/capa-projeto.jpg">
   <meta property="og:locale" content="pt_BR">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Levy Andrade | Full Stack Developer">
   <meta name="twitter:description" content="Desenvolvedor Full Stack especializado em experiências digitais modernas e sistemas escaláveis.">
-  <meta name="twitter:image" content="assets/img/cover.jpg">
+  <meta name="twitter:image" content="assets/foto/capa-projeto.jpg">
 
   <title>Levy Andrade | Desenvolvedor Full Stack</title>
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="LICON.png">
-  <link rel="icon" href="assets/favicon/favicon.ico">
-  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="assets/foto/LICON.png">
+  <link rel="apple-touch-icon" href="assets/foto/LICON.png">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Icons -->
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
@@ -117,7 +116,7 @@
 
         <!-- Logo (Imagem L + Nome sem símbolo supérfluo) -->
         <a href="#home" class="logo" aria-label="Levy Andrade — Ir para o início">
-          <img src="LICON.png" alt="Logo Levy Andrade" class="logo-image" onerror="this.style.display='none'">
+          <img src="assets/foto/LICON.png" alt="Logo Levy Andrade" class="logo-image" onerror="this.style.display='none'">
           <span class="logo-text">Levy Andrade</span>
         </a>
 
@@ -192,9 +191,10 @@
 
         <!-- Vídeo de fundo do menu mobile -->
         <div class="mobile-menu-bg" aria-hidden="true">
-          <video class="mobile-menu-video" autoplay muted loop playsinline preload="auto">
-            <source src="fundo roxo geometrico.mp4" type="video/mp4">
+          <video id="mobileMenuVideo" class="mobile-menu-video" muted loop playsinline preload="none">
+            <source data-src="assets/video/fundo roxo geometrico.mp4" type="video/mp4">
           </video>
+          <div class="mobile-menu-glow" aria-hidden="true"></div>
           <div class="mobile-menu-overlay"></div>
         </div>
 
@@ -262,7 +262,7 @@
       <!-- Vídeo de fundo -->
       <div class="hero-bg" aria-hidden="true">
         <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
-          <source src="fundo roxo geometrico.mp4" type="video/mp4">
+          <source src="assets/video/fundo roxo geometrico.mp4" type="video/mp4">
         </video>
         <div class="hero-grid-overlay"></div>
         <div class="hero-radial"></div>
@@ -307,16 +307,39 @@
               <span aria-hidden="true">&lt;/&gt;</span>
               <span data-i18n="hero_contact">Entre em Contato</span>
             </a>
-            <!-- ✏️ [EDITE AQUI: SEU ARQUIVO DE CURRÍCULO PDF] -->
-            <a href="Curriculo Levy.pdf"
-               download
-               class="btn-secondary"
-               id="downloadCV">
-              <span class="download-icon" aria-hidden="true">
-                <i class="ri-download-line"></i>
-              </span>
-              <span class="download-text" data-i18n="hero_cv">Download Currículo</span>
-            </a>
+            <!-- ✏️ [EDITE AQUI: SEUS 3 ARQUIVOS DE CURRÍCULO PDF — Front-end / Back-end / Full Stack] -->
+            <div class="cv-download-wrap" id="cvDownloadWrap">
+              <button id="cvDownloadBtn"
+                      class="btn-secondary cv-download-btn"
+                      type="button"
+                      aria-haspopup="listbox"
+                      aria-expanded="false"
+                      aria-label="Selecionar estilo de currículo para download">
+                <span class="download-icon" aria-hidden="true">
+                  <i class="ri-download-line"></i>
+                </span>
+                <span class="download-text" data-i18n="hero_cv">Download Currículo</span>
+                <i class="ri-arrow-down-s-line cv-caret" aria-hidden="true"></i>
+              </button>
+
+              <div class="cv-dropdown" id="cvDropdown" role="listbox" aria-label="Estilos de currículo disponíveis">
+                <!-- ✏️ Substitua pelo nome real do seu arquivo PDF de Front-end -->
+                <a href="assets/documento/Levy_Andrade_CV_FrontEnd.pdf" download class="cv-option" role="option">
+                  <i class="ri-layout-4-line" aria-hidden="true"></i>
+                  <span data-i18n="cv_frontend">Front-end</span>
+                </a>
+                <!-- ✏️ Substitua pelo nome real do seu arquivo PDF de Back-end -->
+                <a href="assets/documento/Levy-Andrade-CV_BackEnd.pdf" download class="cv-option" role="option">
+                  <i class="ri-server-line" aria-hidden="true"></i>
+                  <span data-i18n="cv_backend">Back-end</span>
+                </a>
+                <!-- ✏️ Substitua pelo nome real do seu arquivo PDF de Full Stack -->
+                <a href="assets/documento/Levy_Andrade_CV_FullStack.pdf" download class="cv-option" role="option">
+                  <i class="ri-stack-line" aria-hidden="true"></i>
+                  <span data-i18n="cv_fullstack">Full Stack</span>
+                </a>
+              </div>
+            </div>
           </div>
 
           <!-- Status de disponibilidade -->
@@ -338,7 +361,7 @@
             <div class="cf-glow"></div>
             <div class="profile-wrap">
               <!-- ✏️ [EDITE AQUI: SUA FOTO DE PERFIL PRINCIPAL]: Coloque o nome da sua foto abaixo -->
-              <img src="foto v2.png" alt="Levy Andrade" class="profile-img" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&auto=format&fit=crop&q=80'">
+              <img src="assets/foto/foto v2.png" alt="Levy Andrade" class="profile-img" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&auto=format&fit=crop&q=80'">
               <div class="profile-gradient"></div>
             </div>
           </div>
@@ -1073,9 +1096,6 @@
       </div>
     </section>
 
-      </div>
-    </section>
-
     <!-- ============================================================
          SEÇÃO 05 — ZYNTEK
     ============================================================= -->
@@ -1090,7 +1110,7 @@
       </div>
 
       <!-- Vídeo de fundo -->
-      <video class="zyntek-video-bg" src="fundo roxo geometrico.mp4"
+      <video class="zyntek-video-bg" src="assets/video/fundo roxo geometrico.mp4"
              autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
 
       <!-- Overlay escuro -->
@@ -1119,7 +1139,7 @@
               <div class="mascot-glow-pulse"  aria-hidden="true"></div>
               <div class="mascot-scan"        aria-hidden="true"></div>
               <div class="mascot-img-wrap">
-                <img src="logo z.png" alt="Mascote Zynk" class="mascot-img" onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80'">
+                <img src="assets/foto/logo z.png" alt="Mascote Zynk" class="mascot-img" onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80'">
               </div>
             </div>
             <!-- Tags da Empresa -->
@@ -1198,7 +1218,7 @@
                 <span class="zynk-ai-hud-dot"></span>
                 <span class="zynk-ai-hud-label">ZYNTEK · SOFTWARE STUDIO</span>
               </div>
-              <img src="zynkcard.png" alt="Zyntek Experience" class="zynk-ai-img" onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80'">
+              <img src="assets/foto/zynkcard.png" alt="Zyntek Experience" class="zynk-ai-img" onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80'">
               <div class="zynk-ai-status">
                 <span class="zynk-ai-status-dot"></span>
                 ESTÚDIO OPERACIONAL
@@ -1339,8 +1359,8 @@
                  • data-cat: Categoria (ex: Landing Page, SaaS, Web Game, Full Stack)
                  • data-desc: Descrição detalhada exibida dentro do modal
                  • data-tags: Tecnologias separadas por vírgula
-                 • data-video: Nome do arquivo de vídeo local ou URL (ex: "ct ras.mp4")
-                 • data-image: Nome da imagem de capa (ex: "foto ctras.jpg")
+                 • data-video: Nome do arquivo de vídeo local ou URL (ex: "assets/video/ct ras.mp4")
+                 • data-image: Nome da imagem de capa (ex: "assets/foto/foto ctras.jpg")
                  • data-deploy: Link do projeto online / deploy
                  • data-github: Link do repositório no GitHub
                  • data-details: Especificações técnicas de arquitetura
@@ -1350,8 +1370,8 @@
               data-cat="Landing Page"
               data-desc="Landing Page institucional de alta performance focada em conversão para o nicho de saúde e fitness. Desenvolvida com arquitetura moderna e 100% responsiva, a plataforma conta com tabelas dinâmicas de planos, módulo integrado de notícias regionais, seção de diferenciais e múltiplos pontos de captura rápida direcionados para o WhatsApp."
               data-tags="HTML5, CSS3, JavaScript"
-              data-video="ct ras.mp4"
-              data-image="foto ctras.jpg"
+              data-video="assets/video/ct ras.mp4"
+              data-image="assets/foto/foto ctras.jpg"
               data-deploy="https://ct-r-a-s.vercel.app/"
               data-github="https://github.com/Levy-Andrade/CT-R.A.S."
               data-details="HTML5 Semântico · CSS Grid &amp; Flexbox · Vanilla JavaScript · Design Responsivo · SEO Otimizado">
@@ -1361,7 +1381,7 @@
                   <i class="ri-code-box-line"></i>
                 </div>
                 <!-- ✏️ [IMAGEM DE CAPA DO PROJETO 01]: Insira o caminho da sua imagem abaixo -->
-                <img src="foto ctras.jpg" alt="Projeto RAS Premium" loading="lazy" onerror="this.style.display='none'">
+                <img src="assets/foto/foto ctras.jpg" alt="Projeto RAS Premium" loading="lazy" onerror="this.style.display='none'">
                 <div class="project-overlay" aria-hidden="true"></div>
                 <span class="project-cat" aria-hidden="true">Landing Page</span>
               </div>
@@ -1393,8 +1413,8 @@
               data-cat="Startup SaaS"
               data-desc="Desenvolvimento da plataforma corporativa e ecossistema digital da Zyntek. O projeto engloba desde a concepção do Design System e mapeamento de experiência do usuário (UI/UX) até a engenharia de software final. Construído sobre uma arquitetura moderna e escalável, conta com animações fluidas de alto padrão, otimização extrema de performance e foco em posicionamento de mercado premium."
               data-tags="UI/UX Design, Design System, Web Development"
-              data-video="zyntek.mp4"
-              data-image="zyntek capa.jpg"
+              data-video="assets/video/zyntek.mp4"
+              data-image="assets/foto/zyntek capa.jpg"
               data-deploy="https://zyntekconnect.com.br/"
               data-github="https://github.com/Levy-Andrade/zyntek-landingpage"
               data-details="UI/UX Premium · Design System Próprio · Arquitetura Escalável · Animações High-End · SEO Avançado">
@@ -1404,7 +1424,7 @@
                   <i class="ri-rocket-2-line"></i>
                 </div>
                 <!-- ✏️ [IMAGEM DE CAPA DO PROJETO 02]: Insira o caminho da sua imagem abaixo -->
-                <img src="zyntek capa.jpg" alt="Ecossistema Zyntek" loading="lazy" onerror="this.style.display='none'">
+                <img src="assets/foto/zyntek capa.jpg" alt="Ecossistema Zyntek" loading="lazy" onerror="this.style.display='none'">
                 <div class="project-overlay" aria-hidden="true"></div>
                 <span class="project-cat project-cat-featured" aria-hidden="true">Zyntek</span>
               </div>
@@ -1436,8 +1456,8 @@
               data-cat="Portfólio"
               data-desc="Portfólio profissional de publicidade, propaganda e branding desenvolvido com alta performance. A plataforma foi projetada para destacar produções visuais e campanhas de marketing, unindo uma identidade visual marcante a uma engenharia de código fluida e totalmente responsiva."
               data-tags="UI/UX Design, JavaScript, CSS Animation"
-              data-video="portifolio publicitaria v1.mp4"
-              data-image="portifolio publicitaria.png"
+              data-video="assets/video/portifolio publicitaria v1.mp4"
+              data-image="assets/foto/portifolio publicitaria.png"
               data-deploy="https://portfolio-lorraini-keiq.vercel.app/"
               data-github="https://github.com/Levy-Andrade/Portfolio-Lorraini"
               data-details="Branding &amp; Design · Transições Fluidas · Dark/Light Mode">
@@ -1447,7 +1467,7 @@
                   <i class="ri-layout-4-line"></i>
                 </div>
                 <!-- ✏️ [IMAGEM DE CAPA DO PROJETO 03]: Insira o caminho da sua imagem abaixo -->
-                <img src="portifolio publicitaria.png" alt="Portfólio Lorraini Paris" loading="lazy" onerror="this.style.display='none'">
+                <img src="assets/foto/portifolio publicitaria.png" alt="Portfólio Lorraini Paris" loading="lazy" onerror="this.style.display='none'">
                 <div class="project-overlay" aria-hidden="true"></div>
                 <span class="project-cat" aria-hidden="true">Portfólio</span>
               </div>
@@ -1479,8 +1499,8 @@
               data-cat="Landing Page"
               data-desc="Landing page institucional de alto impacto desenvolvida para o segmento automotivo. O projeto foi estruturado com foco em conversão e experiência do usuário, apresentando um design moderno, transições fluidas para exibição de serviços, agendamentos rápidos e total adaptabilidade para dispositivos móveis."
               data-tags="HTML5, CSS3, JavaScript"
-              data-video="preview-garage7.mp4"
-              data-image="foto garagem 7.jpg"
+              data-video="assets/video/preview-garage7.mp4"
+              data-image="assets/foto/foto garagem 7.jpg"
               data-deploy="https://garagem-7.vercel.app/"
               data-github="https://github.com/Levy-Andrade/Garagem-7"
               data-details="HTML5 Semântico · CSS Grid &amp; Flexbox · Vanilla JavaScript · Design Responsivo · SEO Otimizado">
@@ -1490,7 +1510,7 @@
                   <i class="ri-layout-4-line"></i>
                 </div>
                 <!-- ✏️ [IMAGEM DE CAPA DO PROJETO 04]: Insira o caminho da sua imagem abaixo -->
-                <img src="foto garagem 7.jpg" alt="Projeto Garagem 7" loading="lazy" onerror="this.style.display='none'">
+                <img src="assets/foto/foto garagem 7.jpg" alt="Projeto Garagem 7" loading="lazy" onerror="this.style.display='none'">
                 <div class="project-overlay" aria-hidden="true"></div>
                 <span class="project-cat" aria-hidden="true">Landing Page</span>
               </div>
@@ -1522,8 +1542,8 @@
               data-cat="Web Game"
               data-desc="Simulador de batalhas Pokémon em turnos com arquitetura full stack completa. Frontend construído em React com TypeScript e bundler Vite, responsável pela renderização dinâmica da arena, logs de ações e feedback visual a cada turno. Backend em Java com Spring Boot (gerenciado via Maven) expõe uma API REST responsável pela lógica de combate, cálculo de dano e gerenciamento seguro do estado da partida. Projeto versionado com Git e desenvolvido em VSCode."
               data-tags="React.js, TypeScript, JavaScript, Spring Boot, Java, Maven"
-              data-video="Arena pokemon.mp4"
-              data-image="arena de batalha.png"
+              data-video="assets/video/Arena pokemon.mp4"
+              data-image="assets/foto/arena de batalha.png"
               data-deploy="https://batalha-pok-mon-vers-o-1.vercel.app/"
               data-github="https://github.com/Levy-Andrade/Batalha-Pok-mon-vers-o-1-"
               data-details="Frontend: React + TypeScript, bundler Vite, ESLint · Backend: Java + Spring Boot (Maven) · API RESTful Integrada · JPA / Hibernate · Lógica de Turnos Assíncrona · Gerenciamento de Estado · Renderização Dinâmica · Versionamento Git">
@@ -1533,7 +1553,7 @@
                   <i class="ri-gamepad-line"></i>
                 </div>
                 <!-- ✏️ [IMAGEM DE CAPA DO PROJETO 05]: Insira o caminho da sua imagem abaixo -->
-                <img src="arena de batalha.png" alt="Projeto Pokémon Battle Arena" loading="lazy" onerror="this.style.display='none'">
+                <img src="assets/foto/arena de batalha.png" alt="Projeto Pokémon Battle Arena" loading="lazy" onerror="this.style.display='none'">
                 <div class="project-overlay" aria-hidden="true"></div>
                 <span class="project-cat" aria-hidden="true">Web Game</span>
               </div>
@@ -1568,8 +1588,8 @@
               data-cat="SaaS Platform"
               data-desc="Dashboard financeiro inteligente projetado para transformar dados complexos em decisões estratégicas. A plataforma centraliza o fluxo de caixa, monitora indicadores em tempo real e exibe relatórios gráficos interativos através de uma experiência limpa, intuitiva e focada em performance."
               data-tags="React, Vite, CSS"
-              data-video="DASHBOARD.mp4"
-              data-image="zynk-finance-dashboard.png"
+              data-video="assets/video/DASHBOARD.mp4"
+              data-image="assets/foto/zynk-finance-dashboard.png"
               data-deploy="https://zynk-finance-dashboard.vercel.app/"
               data-github="https://github.com/Levy-Andrade/zynk-finance-dashboard"
               data-details="Gráficos Interativos · Gestão de Fluxo de Caixa · Interface SaaS Premium · Fidelidade de Componentes UI">
@@ -1579,7 +1599,7 @@
                   <i class="ri-pie-chart-line"></i>
                 </div>
                 <!-- ✏️ [IMAGEM DE CAPA DO PROJETO 06]: Insira o caminho da sua imagem abaixo -->
-                <img src="zynk-finance-dashboard.png" alt="Zynk Finance Dashboard" loading="lazy" onerror="this.style.display='none'">
+                <img src="assets/foto/zynk-finance-dashboard.png" alt="Zynk Finance Dashboard" loading="lazy" onerror="this.style.display='none'">
                 <div class="project-overlay" aria-hidden="true"></div>
                 <span class="project-cat" aria-hidden="true">SaaS Platform</span>
               </div>
@@ -1609,16 +1629,17 @@
               data-cat="Sistema Web"
               data-desc="Sistema web full stack para gestão de clientes e pedidos, permitindo cadastro, consulta e controle do fluxo de vendas de forma centralizada. Backend em C# / .NET Web API estruturado em arquitetura em camadas (Core, Infrastructure, Tests), garantindo separação de responsabilidades e testabilidade. Frontend em React com TypeScript, bundler Vite e estilização em Tailwind CSS, focado em usabilidade e organização dos dados. Toda a aplicação (frontend e backend) é containerizada com Docker e servida via Nginx."
               data-tags="React, TypeScript, C#, .NET, Tailwind CSS, Docker"
-              data-video=""
-              data-image=""
+              data-video="assets/video/gestaoclientes.mp4"
+              data-image="assets/foto/gestão clientes.png"
               data-deploy="https://gest-o-de-clientes-e-pedido.vercel.app"
-              data-github="https://github.com/Levy-Andrade"
+              data-github="https://github.com/Levy-Andrade/gest-o-de-clientes-e-pedido"
               data-details="Backend: C# / .NET Web API em arquitetura em camadas (Core, Infrastructure, Tests) · Frontend: React + TypeScript (Vite) · Estilização: Tailwind CSS · Containerização: Docker &amp; Docker Compose · Servidor Web: Nginx · CRUD Completo">
 
               <div class="project-img-wrap">
                 <div class="project-img-placeholder" aria-hidden="true">
                   <i class="ri-shopping-bag-3-line"></i>
                 </div>
+                <img src="assets/foto/gestão clientes.png" alt="Gestão de Clientes e Pedidos" loading="lazy" onerror="this.style.display='none'">
                 <div class="project-overlay" aria-hidden="true"></div>
                 <span class="project-cat" aria-hidden="true">Sistema Web</span>
               </div>
@@ -1651,16 +1672,17 @@
               data-cat="Catálogo Online"
               data-desc="Catálogo online desenvolvido para loja de colchões e itens de cama, mesa e banho, apresentando os produtos de forma visual e responsiva com contato direto via WhatsApp."
               data-tags="HTML5, CSS3, JavaScript"
-              data-video=""
-              data-image=""
+              data-video="assets/video/santarita.mp4"
+              data-image="assets/foto/santarita.png"
               data-deploy="https://santa-rita-casa-dos-colch-es.vercel.app"
-              data-github="https://github.com/Levy-Andrade"
+              data-github="https://github.com/Levy-Andrade/Santa-Rita---Casa-dos-Colch-es."
               data-details="HTML5 Semântico · CSS Grid &amp; Flexbox · Vanilla JavaScript · Design Responsivo">
 
               <div class="project-img-wrap">
                 <div class="project-img-placeholder" aria-hidden="true">
                   <i class="ri-store-2-line"></i>
                 </div>
+                <img src="assets/foto/santarita.png" alt="Santa Rita — Casa dos Colchões" loading="lazy" onerror="this.style.display='none'">
                 <div class="project-overlay" aria-hidden="true"></div>
                 <span class="project-cat" aria-hidden="true">Catálogo Online</span>
               </div>
@@ -1686,26 +1708,27 @@
 
             <!-- ─── PROJETO 10: E-commerce Lucas ────────────────── -->
             <article class="project-card project-card-wide"
-              data-title="E-commerce Lucas"
+              data-title="E-commerce Núcleo"
               data-cat="E-commerce"
               data-desc="Loja virtual desenvolvida com foco em catálogo de produtos, carrinho de compras e experiência de navegação fluida, aplicando boas práticas de front-end moderno."
               data-tags="React, JavaScript, CSS"
-              data-video=""
-              data-image=""
-              data-deploy="https://ecommerce-lucas.vercel.app"
-              data-github="https://github.com/Levy-Andrade"
+              data-video="assets/video/ecommercenucleo.mp4"
+              data-image="assets/foto/nucleo.png"
+              data-deploy="https://ecommerce-lucas-gp47.vercel.app"
+              data-github="https://github.com/Levy-Andrade/ecommerce.Lucas"
               data-details="React · Componentização · Gerenciamento de Estado · Design Responsivo">
 
               <div class="project-img-wrap">
                 <div class="project-img-placeholder" aria-hidden="true">
                   <i class="ri-shopping-cart-2-line"></i>
                 </div>
+                <img src="assets/foto/nucleo.png" alt="E-commerce Lucas" loading="lazy" onerror="this.style.display='none'">
                 <div class="project-overlay" aria-hidden="true"></div>
                 <span class="project-cat" aria-hidden="true">E-commerce</span>
               </div>
 
               <div class="project-body">
-                <h3>E-commerce Lucas</h3>
+                <h3>E-commerce Nucleo</h3>
                 <p>Loja virtual com catálogo de produtos, carrinho de compras e navegação fluida, construída com React.</p>
 
                 <div class="project-tags" aria-label="Tecnologias: React, JavaScript, CSS">
@@ -1715,46 +1738,7 @@
                 </div>
 
                 <div class="project-actions">
-                  <button class="btn-project btn-open-modal" aria-label="Ver detalhes do projeto E-commerce Lucas">
-                    <span aria-hidden="true">&lt;/&gt;</span>
-                    <span data-i18n="project_button">Ver Projeto</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- ─── PROJETO 11: MG Serralheria — Landing Page ────────────────── -->
-            <article class="project-card"
-              data-title="MG Serralheria — Landing Page"
-              data-cat="Landing Page"
-              data-desc="Landing page institucional para a MG Serralheria & Tornearia, empresa de montagens industriais, metalúrgica e usinagem de precisão em Indianópolis-PR. Apresenta serviços técnicos, portfólio de obras executadas, catálogo para download e formulário de orçamento técnico."
-              data-tags="HTML5, CSS3, JavaScript"
-              data-video=""
-              data-image=""
-              data-deploy="https://mgserralheria.vercel.app"
-              data-github="https://github.com/Levy-Andrade"
-              data-details="HTML5 Semântico · CSS Grid &amp; Flexbox · Vanilla JavaScript · Design Responsivo">
-
-              <div class="project-img-wrap">
-                <div class="project-img-placeholder" aria-hidden="true">
-                  <i class="ri-hammer-line"></i>
-                </div>
-                <div class="project-overlay" aria-hidden="true"></div>
-                <span class="project-cat" aria-hidden="true">Landing Page</span>
-              </div>
-
-              <div class="project-body">
-                <h3>MG Serralheria — Landing Page</h3>
-                <p>Landing page institucional para empresa de serralheria e tornearia industrial, com apresentação de serviços, portfólio de obras e orçamento técnico via WhatsApp.</p>
-
-                <div class="project-tags" aria-label="Tecnologias: HTML5, CSS3, JavaScript">
-                  <span>HTML5</span>
-                  <span>CSS3</span>
-                  <span>JavaScript</span>
-                </div>
-
-                <div class="project-actions">
-                  <button class="btn-project btn-open-modal" aria-label="Ver detalhes do projeto MG Serralheria">
+                  <button class="btn-project btn-open-modal" aria-label="Ver detalhes do projeto E-commerce Núcleo">
                     <span aria-hidden="true">&lt;/&gt;</span>
                     <span data-i18n="project_button">Ver Projeto</span>
                   </button>
@@ -1768,16 +1752,17 @@
               data-cat="SaaS Platform"
               data-desc="Sistema inteligente de treinos, biotipo e nutrição. Plataforma full stack construída em Next.js/React com TypeScript e Tailwind CSS no frontend, responsável pela periodização de treinos ABC, diagnóstico de biotipo somatotípico e atlas muscular com animações interativas. Os cálculos de biotipo e macros nutricionais são processados por um microserviço de IA em Python (FastAPI/Flask), isolado do frontend. Toda a aplicação é containerizada com Docker e Docker Compose, com deploy na Vercel e testes de API documentados via Postman."
               data-tags="Next.js, React, TypeScript, Tailwind CSS, Python, Docker"
-              data-video=""
-              data-image=""
+              data-video="assets/video/zynkgym.mp4"
+              data-image="assets/foto/zynkgym.png"
               data-deploy="https://zynk-gym.vercel.app"
-              data-github="https://github.com/Levy-Andrade"
+              data-github="https://github.com/Levy-Andrade/zynk-gym"
               data-details="Frontend: Next.js + React (TypeScript) · Estilização: Tailwind CSS · Microserviço de IA: Python (FastAPI/Flask) para cálculo de biotipo e macros · Containerização: Docker &amp; Docker Compose · Deploy: Vercel · Testes de API: Postman">
 
               <div class="project-img-wrap">
                 <div class="project-img-placeholder" aria-hidden="true">
                   <i class="ri-heart-pulse-line"></i>
                 </div>
+                <img src="assets/foto/zynkgym.png" alt="Zynk Gym" loading="lazy" onerror="this.style.display='none'">
                 <div class="project-overlay" aria-hidden="true"></div>
                 <span class="project-cat" aria-hidden="true">SaaS Platform</span>
               </div>
@@ -1804,22 +1789,147 @@
               </div>
             </article>
 
+            <!-- ─── PROJETO 16: Zynk IA — Tactical AI Assistant ────────────────── -->
+            <article class="project-card project-card-wide"
+              data-title="Zynk IA — Tactical Assistant"
+              data-cat="PWA / IA"
+              data-desc="Assistente pessoal PWA executado 100% no navegador, sem custo de infraestrutura. Combina a Google Gemini API com Web Speech APIs nativas para reconhecimento de voz contínuo ativado pela palavra-chave 'Ok Zynk' e síntese de fala, além de um HUD futurista renderizado em HTML5 Canvas que reage em tempo real ao áudio. Conta com modo silencioso para reuniões, chave de API armazenada localmente no dispositivo e instalação nativa como app em desktop e mobile."
+              data-tags="React, TypeScript, Vite, Tailwind CSS, Google Gemini API, Web Speech API"
+              data-video="assets/video/zynkia.mp4"
+              data-image="assets/foto/zynkia.png"
+              data-deploy="https://zynkia.vercel.app/"
+              data-github="https://github.com/Levy-Andrade/Zynk-IA"
+              data-details="Frontend: React + TypeScript (Vite) · Estilização: Tailwind CSS · IA: Google Gemini API (camada gratuita) · Reconhecimento e Síntese de Voz: Web Speech API nativa · Visualizador de Áudio: HTML5 Canvas (60 FPS) · PWA instalável · Deploy: Vercel">
+
+              <div class="project-img-wrap">
+                <div class="project-img-placeholder" aria-hidden="true">
+                  <i class="ri-mic-line"></i>
+                </div>
+                <img src="assets/foto/zynkia.png" alt="Zynk IA — Tactical Assistant" loading="lazy" onerror="this.style.display='none'">
+                <div class="project-overlay" aria-hidden="true"></div>
+                <span class="project-cat" aria-hidden="true">PWA / IA</span>
+              </div>
+
+              <div class="project-body">
+                <h3>Zynk IA — Tactical Assistant</h3>
+                <p>Assistente pessoal PWA com ativação por voz ("Ok Zynk"), IA via Google Gemini, HUD futurista em Canvas e instalação nativa em desktop e mobile.</p>
+
+                <div class="project-tags" aria-label="Tecnologias: React, TypeScript, Vite, Tailwind CSS, Google Gemini API, Web Speech API">
+                  <span>React</span>
+                  <span>TypeScript</span>
+                  <span>Vite</span>
+                  <span>Tailwind CSS</span>
+                  <span>Gemini API</span>
+                </div>
+
+                <div class="project-actions">
+                  <button class="btn-project btn-open-modal" aria-label="Ver detalhes do projeto Zynk IA">
+                    <span aria-hidden="true">&lt;/&gt;</span>
+                    <span data-i18n="project_button">Ver Projeto</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- ─── PROJETO 17: Burger & Pizza Express (PizzaBurger) ────────────────── -->
+            <article class="project-card project-card-wide"
+              data-title="Burger & Pizza Express"
+              data-cat="Sistema Web"
+              data-desc="Sistema full stack de gerenciamento para hamburgueria e pizzaria artesanal, com autoatendimento móvel via QR Code na mesa, módulo de fidelidade e um Kitchen Display System (KDS) em tempo real organizado em Kanban (fila de espera, preparo, pronto e entregue). Inclui painel administrativo completo com faturamento, ticket médio e gestão de cardápio. Backend em Java com Spring Boot e Spring Security (JWT), persistência via Spring Data JPA/Hibernate em MySQL, e frontend em React com TypeScript e Vite. Toda a stack é containerizada com Docker e Docker Compose."
+              data-tags="React, TypeScript, Vite, Tailwind CSS, Java, Spring Boot, MySQL, Docker"
+              data-video="assets/video/burger.mp4"
+              data-image="assets/foto/burger.png"
+              data-deploy="https://pizzaburger-theta.vercel.app/"
+              data-github="https://github.com/Levy-Andrade/pizzaburger"
+              data-details="Frontend: React + TypeScript (Vite) + Tailwind CSS · Backend: Java 17 + Spring Boot 3 + Spring Security (JWT) · Persistência: Spring Data JPA / Hibernate + MySQL 8 · Autoatendimento via QR Code por mesa · KDS em tempo real (Kanban) · Painel Administrativo · Containerização: Docker &amp; Docker Compose">
+
+              <div class="project-img-wrap">
+                <div class="project-img-placeholder" aria-hidden="true">
+                  <i class="ri-restaurant-2-line"></i>
+                </div>
+                <img src="assets/foto/burger.png" alt="Burger & Pizza Express" loading="lazy" onerror="this.style.display='none'">
+                <div class="project-overlay" aria-hidden="true"></div>
+                <span class="project-cat" aria-hidden="true">Sistema Web</span>
+              </div>
+
+              <div class="project-body">
+                <h3>Burger & Pizza Express</h3>
+                <p>Sistema de gestão para hamburgueria e pizzaria com autoatendimento via QR Code, KDS em tempo real e painel administrativo, full stack com Java/Spring Boot e React.</p>
+
+                <div class="project-tags" aria-label="Tecnologias: React, TypeScript, Vite, Tailwind CSS, Java, Spring Boot, MySQL, Docker">
+                  <span>React</span>
+                  <span>TypeScript</span>
+                  <span>Spring Boot</span>
+                  <span>MySQL</span>
+                  <span>Docker</span>
+                </div>
+
+                <div class="project-actions">
+                  <button class="btn-project btn-open-modal" aria-label="Ver detalhes do projeto Burger & Pizza Express">
+                    <span aria-hidden="true">&lt;/&gt;</span>
+                    <span data-i18n="project_button">Ver Projeto</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- ─── PROJETO 18: Sara Net ────────────────── -->
+            <article class="project-card"
+              data-title="Sara Net"
+              data-cat="Landing Page"
+              data-desc="Landing page institucional para provedor de internet, apresentando planos e diferenciais do serviço com visual moderno e totalmente responsivo. Conta com botões de contato direto via WhatsApp e Instagram e página própria de política de privacidade."
+              data-tags="HTML5, CSS3, JavaScript"
+              data-video="assets/video/saranet.mp4"
+              data-image="assets/foto/saranet.png"
+              data-deploy="https://sara-net.vercel.app/"
+              data-github="https://github.com/Levy-Andrade/SARA-NET"
+              data-details="HTML5 Semântico · CSS Grid &amp; Flexbox · Vanilla JavaScript · Página de Política de Privacidade · Contato via WhatsApp e Instagram · Design Responsivo">
+
+              <div class="project-img-wrap">
+                <div class="project-img-placeholder" aria-hidden="true">
+                  <i class="ri-wifi-line"></i>
+                </div>
+                <img src="assets/foto/saranet.png" alt="Sara Net" loading="lazy" onerror="this.style.display='none'">
+                <div class="project-overlay" aria-hidden="true"></div>
+                <span class="project-cat" aria-hidden="true">Landing Page</span>
+              </div>
+
+              <div class="project-body">
+                <h3>Sara Net</h3>
+                <p>Landing page institucional para provedor de internet, com apresentação de planos, contato direto via WhatsApp/Instagram e página de privacidade.</p>
+
+                <div class="project-tags" aria-label="Tecnologias: HTML5, CSS3, JavaScript">
+                  <span>HTML5</span>
+                  <span>CSS3</span>
+                  <span>JavaScript</span>
+                </div>
+
+                <div class="project-actions">
+                  <button class="btn-project btn-open-modal" aria-label="Ver detalhes do projeto Sara Net">
+                    <span aria-hidden="true">&lt;/&gt;</span>
+                    <span data-i18n="project_button">Ver Projeto</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
             <!-- ─── PROJETO 14: Lucas Vieira Publicitário ────────────────── -->
             <article class="project-card"
               data-title="Lucas Vieira Publicitário"
               data-cat="Portfólio"
               data-desc="Portfólio profissional de publicidade e direção criativa, reunindo cases de branding, campanhas 360°, produção audiovisual e uma calculadora interativa de briefing que gera orçamento formatado direto para o WhatsApp."
               data-tags="HTML5, CSS3, JavaScript"
-              data-video=""
-              data-image=""
+              data-video="assets/video/lucasvieira.mp4"
+              data-image="assets/foto/-lucasvieira.png"
               data-deploy="https://lucas-vieira-publicitario.vercel.app"
-              data-github="https://github.com/Levy-Andrade"
+              data-github="https://github.com/Levy-Andrade/Lucas-vieira-publicitario"
               data-details="HTML5 Semântico · Animações CSS · Vanilla JavaScript · Calculadora Interativa · Design Responsivo">
 
               <div class="project-img-wrap">
                 <div class="project-img-placeholder" aria-hidden="true">
                   <i class="ri-palette-line"></i>
                 </div>
+                <img src="assets/foto/~lucasvieira.png" alt="Lucas Vieira Publicitário" loading="lazy" onerror="this.style.display='none'">
                 <div class="project-overlay" aria-hidden="true"></div>
                 <span class="project-cat" aria-hidden="true">Portfólio</span>
               </div>
@@ -1836,45 +1946,6 @@
 
                 <div class="project-actions">
                   <button class="btn-project btn-open-modal" aria-label="Ver detalhes do projeto Lucas Vieira Publicitário">
-                    <span aria-hidden="true">&lt;/&gt;</span>
-                    <span data-i18n="project_button">Ver Projeto</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- ─── PROJETO 15: Portfólio Pessoal (Portfólio Levy Andrade) ────────────────── -->
-            <article class="project-card"
-              data-title="Portfólio Pessoal"
-              data-cat="Portfólio"
-              data-desc="Portfólio pessoal completo, este mesmo site: estrutura full page com seções de apresentação, formação, skills, perfil comportamental, Zyntek, vitrine de projetos e contato, com terminal interativo, tema claro/escuro e suporte multi-idioma."
-              data-tags="HTML5, CSS3, JavaScript"
-              data-video=""
-              data-image=""
-              data-deploy="https://portif-lio-levy-andrade.vercel.app"
-              data-github="https://github.com/Levy-Andrade"
-              data-details="HTML5 Semântico · CSS Grid &amp; Flexbox · Vanilla JavaScript · i18n · Dark/Light Mode · Design Responsivo">
-
-              <div class="project-img-wrap">
-                <div class="project-img-placeholder" aria-hidden="true">
-                  <i class="ri-user-star-line"></i>
-                </div>
-                <div class="project-overlay" aria-hidden="true"></div>
-                <span class="project-cat" aria-hidden="true">Portfólio</span>
-              </div>
-
-              <div class="project-body">
-                <h3>Portfólio Pessoal</h3>
-                <p>Portfólio pessoal completo, com terminal interativo, tema claro/escuro, suporte multi-idioma e vitrine completa de projetos.</p>
-
-                <div class="project-tags" aria-label="Tecnologias: HTML5, CSS3, JavaScript">
-                  <span>HTML5</span>
-                  <span>CSS3</span>
-                  <span>JavaScript</span>
-                </div>
-
-                <div class="project-actions">
-                  <button class="btn-project btn-open-modal" aria-label="Ver detalhes do projeto Portfólio Pessoal">
                     <span aria-hidden="true">&lt;/&gt;</span>
                     <span data-i18n="project_button">Ver Projeto</span>
                   </button>
@@ -1911,7 +1982,7 @@
 
       <!-- Vídeo de fundo -->
       <video autoplay muted loop playsinline class="contact-bg-video" aria-hidden="true">
-        <source src="fundo roxo geometrico.mp4" type="video/mp4">
+        <source src="assets/video/fundo roxo geometrico.mp4" type="video/mp4">
       </video>
 
       <div class="contact-overlay" aria-hidden="true"></div>
@@ -2052,7 +2123,7 @@
 
             <!-- Mascote Zynk -->
             <div class="hub-mascot-wrapper" aria-hidden="true">
-              <img src="LOGO FUNDO.png" alt="Mascote Zynk" class="hub-mascot-img" onerror="this.style.display='none'">
+              <img src="assets/foto/LOGO FUNDO.png" alt="Mascote Zynk" class="hub-mascot-img" onerror="this.style.display='none'">
             </div>
 
             <div class="social-info">
@@ -2089,7 +2160,7 @@
           <!-- Marca -->
           <div class="footer-brand">
             <a href="#home" class="footer-logo">
-              <img src="LICON.png" alt="Levy Andrade Logo" class="brand-logo-img" onerror="this.style.display='none'">
+              <img src="assets/foto/LICON.png" alt="Levy Andrade Logo" class="brand-logo-img" onerror="this.style.display='none'">
               <span>Levy Andrade da Silva</span>
             </a>
             <p class="footer-brand-desc" data-i18n="footer_description">
@@ -2135,7 +2206,7 @@
           <div class="footer-col">
             <h3 class="footer-title-purple" data-i18n="footer_contact">Zyntek</h3>
             <a href="https://zyntekconnect.com.br/" target="_blank" rel="noopener noreferrer" class="footer-zyntek-link" aria-label="Visitar site da Zyntek">
-              <img src="ZYNKV2.png" alt="Zyntek — Agência Digital" class="logo-footer" onerror="this.style.display='none'">
+              <img src="assets/foto/ZYNKV2.png" alt="Zyntek — Agência Digital" class="logo-footer" onerror="this.style.display='none'">
               <span class="footer-zyntek-text">Zyntek Digital Experience</span>
             </a>
           </div>

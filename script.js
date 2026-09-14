@@ -26,6 +26,9 @@ document.addEventListener('DOMContentLoaded', () => {
       hero_description: "Desenvolvedor focado em construir aplicações web completas e eficientes. Combino a robustez do ecossistema Java no backend com a flexibilidade do JavaScript e TypeScript no frontend para transformar regras de negócio em sistemas funcionais, seguros e de alto impacto.",
       hero_contact: "Entre em Contato",
       hero_cv: "Download Currículo",
+      cv_frontend: "Front-end",
+      cv_backend: "Back-end",
+      cv_fullstack: "Full Stack",
       hero_status: "Disponível para novos projetos",
       scroll_text: "Role para explorar",
       about_badge: "— SOBRE MIM —",
@@ -180,6 +183,9 @@ document.addEventListener('DOMContentLoaded', () => {
       hero_description: "Developer focused on building complete, efficient web applications. Combining Java backend robustness with JavaScript and TypeScript frontend versatility to transform business requirements into scalable, secure, and impactful systems.",
       hero_contact: "Get in Touch",
       hero_cv: "Download Resume",
+      cv_frontend: "Front-end",
+      cv_backend: "Back-end",
+      cv_fullstack: "Full Stack",
       hero_status: "Available for new projects",
       scroll_text: "Scroll to explore",
       about_badge: "— ABOUT ME —",
@@ -334,6 +340,9 @@ document.addEventListener('DOMContentLoaded', () => {
       hero_description: "Desarrollador enfocado en construir aplicaciones web completas y eficientes. Combino la solidez de Java en backend con la versatilidad de JavaScript y TypeScript en frontend para transformar reglas de negocio en soluciones seguras y de alto impacto.",
       hero_contact: "Contáctame",
       hero_cv: "Descargar CV",
+      cv_frontend: "Front-end",
+      cv_backend: "Back-end",
+      cv_fullstack: "Full Stack",
       hero_status: "Disponible para nuevos proyectos",
       scroll_text: "Desplaza para explorar",
       about_badge: "— SOBRE MÍ —",
@@ -535,6 +544,31 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // Dropdown de Seleção de Currículo (Front-end / Back-end / Full Stack)
+  const cvDownloadBtn = document.getElementById('cvDownloadBtn');
+  const cvDropdown = document.getElementById('cvDropdown');
+
+  if (cvDownloadBtn && cvDropdown) {
+    cvDownloadBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = cvDropdown.classList.toggle('open');
+      cvDownloadBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', () => {
+      cvDropdown.classList.remove('open');
+      cvDownloadBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    // Fecha o dropdown assim que uma opção de currículo é escolhida
+    document.querySelectorAll('.cv-option').forEach(opt => {
+      opt.addEventListener('click', () => {
+        cvDropdown.classList.remove('open');
+        cvDownloadBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
 
 
   /* ===================================================================
@@ -1431,23 +1465,102 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileMenuClose = document.getElementById('mobileMenuClose');
   const backdrop = document.getElementById('mobileMenuBackdrop');
   const mobileLinks = document.querySelectorAll('.mobile-link, .mobile-cta');
+  const mobileVideo = document.getElementById('mobileMenuVideo');
+
+  let scrollLockY = 0;
+  let videoStarted = false;
+
+  // Carrega e toca o vídeo de fundo só quando o menu é aberto pela 1ª vez
+  // (economiza dados e CPU no celular; evita travar a abertura do drawer)
+  function ensureVideoStarted() {
+    if (videoStarted || !mobileVideo) return;
+    const source = mobileVideo.querySelector('source[data-src]');
+    if (source) {
+      source.src = source.getAttribute('data-src');
+      mobileVideo.load();
+    }
+    mobileVideo.addEventListener('loadeddata', () => {
+      mobileVideo.classList.add('is-loaded');
+    }, { once: true });
+    mobileVideo.play().catch(() => {
+      // autoplay pode ser bloqueado por política do navegador; falha silenciosa
+    });
+    videoStarted = true;
+  }
+
+  function getFocusableItems() {
+    if (!mobileMenu) return [];
+    return Array.from(
+      mobileMenu.querySelectorAll('a[href], button:not([disabled])')
+    ).filter(el => el.offsetParent !== null);
+  }
+
+  function trapFocus(e) {
+    if (e.key !== 'Tab') return;
+    const items = getFocusableItems();
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
+  function handleMenuKeydown(e) {
+    if (e.key === 'Escape') {
+      closeMobileMenu();
+    } else {
+      trapFocus(e);
+    }
+  }
 
   function openMobileMenu() {
     if (!mobileMenu) return;
+
+    scrollLockY = window.scrollY || window.pageYOffset || 0;
+
     mobileMenu.classList.add('open');
     mobileMenu.setAttribute('aria-hidden', 'false');
     if (backdrop) backdrop.classList.add('open');
-    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
+    if (menuBtn) {
+      menuBtn.classList.add('open');
+      menuBtn.setAttribute('aria-expanded', 'true');
+    }
+
     document.body.classList.add('mobile-menu-active');
+    document.body.style.top = `-${scrollLockY}px`;
+
+    ensureVideoStarted();
+    document.addEventListener('keydown', handleMenuKeydown);
+
+    // Move o foco para dentro do menu (acessibilidade)
+    window.setTimeout(() => {
+      if (mobileMenuClose) mobileMenuClose.focus();
+    }, 350);
   }
 
   function closeMobileMenu() {
-    if (!mobileMenu) return;
+    if (!mobileMenu || !mobileMenu.classList.contains('open')) return;
+
     mobileMenu.classList.remove('open');
     mobileMenu.setAttribute('aria-hidden', 'true');
     if (backdrop) backdrop.classList.remove('open');
-    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+    if (menuBtn) {
+      menuBtn.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+
     document.body.classList.remove('mobile-menu-active');
+    document.body.style.top = '';
+    window.scrollTo(0, scrollLockY);
+
+    document.removeEventListener('keydown', handleMenuKeydown);
+    if (menuBtn) menuBtn.focus();
   }
 
   if (menuBtn) menuBtn.addEventListener('click', openMobileMenu);
@@ -1456,6 +1569,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   mobileLinks.forEach(link => {
     link.addEventListener('click', closeMobileMenu);
+  });
+
+  // Fecha o drawer automaticamente se a tela crescer para desktop (ex: rotação)
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 992 && mobileMenu && mobileMenu.classList.contains('open')) {
+      closeMobileMenu();
+    }
   });
 
 });

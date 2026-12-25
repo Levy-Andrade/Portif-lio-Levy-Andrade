@@ -1,0 +1,10 @@
+PORTFÓLIO LEVY DE ANDRADE
+
+Para colocar no ar na Vercel: envie só a pasta "site". Ela é o site pronto, sem instalação.
+
+Certificados: coloque as imagens dentro da pasta "site", abra pessoal.js, escreva o nome do arquivo
+na linha do curso e tire as duas barras do começo da linha. O card passa a abrir o certificado.
+
+Fotos pessoais: mesmo arquivo pessoal.js, na lista "fotos".
+
+A pasta "codigo-fonte" guarda os textos (dados.mjs) e o gerador da página.
